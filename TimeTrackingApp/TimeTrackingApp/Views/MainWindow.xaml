@@ -1,0 +1,116 @@
+﻿<Window x:Class="TimeTrackingApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Учет рабочего времени сотрудников (Курсовая работа)" Height="650" Width="950"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <TabControl TabStripPlacement="Left" Background="#F4F4F4">
+
+            <TabItem Header="Сотрудники" FontSize="14" Padding="10">
+                <Grid Background="White" Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Управление сотрудниками" Margin="10" FontWeight="Bold" FontSize="16" Foreground="#333"/>
+
+                    <Border Grid.Row="1" Background="#F9F9F9" CornerRadius="5" BorderThickness="1" BorderBrush="#DDD" Margin="10" Padding="10">
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel Margin="5">
+                                <TextBlock Text="Фамилия:" FontSize="12" Foreground="Gray"/>
+                                <TextBox Text="{Binding NewLastName, UpdateSourceTrigger=PropertyChanged}" Width="120" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <StackPanel Margin="5">
+                                <TextBlock Text="Имя:" FontSize="12" Foreground="Gray"/>
+                                <TextBox Text="{Binding NewFirstName, UpdateSourceTrigger=PropertyChanged}" Width="120" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <StackPanel Margin="5">
+                                <TextBlock Text="Отчество:" FontSize="12" Foreground="Gray"/>
+                                <TextBox Text="{Binding NewMiddleName, UpdateSourceTrigger=PropertyChanged}" Width="120" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <StackPanel Margin="5">
+                                <TextBlock Text="Отдел:" FontSize="12" Foreground="Gray"/>
+                                <ComboBox ItemsSource="{Binding Departments}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedDepartment}" Width="150" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <StackPanel Margin="5">
+                                <TextBlock Text="Должность:" FontSize="12" Foreground="Gray"/>
+                                <ComboBox ItemsSource="{Binding Positions}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedPosition}" Width="150" Margin="0,5,0,0"/>
+                            </StackPanel>
+
+                            <Button Content="Добавить" Command="{Binding AddEmployeeCommand}" Width="100" Height="25" Margin="10,15,0,0" Background="#4CAF50" Foreground="White" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="2" ItemsSource="{Binding Employees}" AutoGenerateColumns="False" IsReadOnly="True" Margin="10" GridLinesVisibility="Horizontal">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="2*"/>
+                            <DataGridTextColumn Header="Отдел" Binding="{Binding DepartmentName}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Должность" Binding="{Binding PositionName}" Width="1.5*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Календарь" FontSize="14" Padding="10">
+                <Grid Background="White" Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Производственный календарь" Margin="10" FontWeight="Bold" FontSize="16" Foreground="#333"/>
+
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding CalendarDays}" AutoGenerateColumns="False" IsReadOnly="True" Margin="10" GridLinesVisibility="Horizontal">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding CalendarDate}" Width="120"/>
+                            <DataGridTextColumn Header="Тип дня" Binding="{Binding DayStatus}" Width="180"/>
+                            <DataGridTextColumn Header="Примечание" Binding="{Binding Description}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Табель" FontSize="14" Padding="10">
+                <Grid Background="White" Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Табель учета рабочего времени" Margin="10" FontWeight="Bold" FontSize="16" Foreground="#333"/>
+
+                    <Border Grid.Row="1" Background="#F9F9F9" CornerRadius="5" BorderThickness="1" BorderBrush="#DDD" Margin="10" Padding="10">
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel Margin="5">
+                                <TextBlock Text="Сотрудник:" FontSize="12" Foreground="Gray"/>
+                                <ComboBox ItemsSource="{Binding Employees}" DisplayMemberPath="FullName" SelectedItem="{Binding SelectedTimesheetEmployee}" Width="220" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <StackPanel Margin="5">
+                                <TextBlock Text="Дата:" FontSize="12" Foreground="Gray"/>
+                                <DatePicker SelectedDate="{Binding SelectedTimesheetDate}" Width="150" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <StackPanel Margin="5">
+                                <TextBlock Text="Отрабовано часов:" FontSize="12" Foreground="Gray"/>
+                                <TextBox Text="{Binding NewHoursWorked, UpdateSourceTrigger=PropertyChanged}" Width="100" Margin="0,5,0,0"/>
+                            </StackPanel>
+
+                            <Button Content="Внести часы" Command="{Binding AddTimesheetCommand}" Width="120" Height="25" Margin="15,15,0,0" Background="#008CBA" Foreground="White" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="2" ItemsSource="{Binding Timesheets}" AutoGenerateColumns="False" IsReadOnly="True" Margin="10" GridLinesVisibility="Horizontal">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID Записи" Binding="{Binding Id}" Width="90"/>
+                            <DataGridTextColumn Header="Сотрудник" Binding="{Binding EmployeeName}" Width="2*"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding LogDate}" Width="120"/>
+                            <DataGridTextColumn Header="Отработанные часы" Binding="{Binding HoursWorked}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
